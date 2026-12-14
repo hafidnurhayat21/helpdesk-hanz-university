@@ -1,0 +1,33 @@
+{
+    "kampus": "Hanz University",
+    "layanan": [
+    {
+        "kode": "AKD",
+        "kategori": "Akademik & KRS",
+        "pic": "Bagian Administrasi Akademik",
+        "estimasiRespon": "1 x 24 jam kerja",
+        "faq": "Pastikan status pembayaran dan perwalian sudah disetujui sebelum melaporkan kendala KRS atau jadwal kuliah."
+        },
+    {
+        "kode": "SI",
+        "kategori": "Sistem Informasi & E-Learning",
+        "pic": "Unit Layanan TI Hanz University",
+        "estimasiRespon": "Maksimal 6 jam kerja",
+        "faq": "Sertakan NIM dan deskripsi pesan error secara lengkap saat mengalami kendala login portal atau LMS."
+        },
+    {
+        "kode": "FSL",
+        "kategori": "Fasilitas Kampus & Ruang",
+        "pic": "Bagian Umum & Sarpras",
+        "estimasiRespon": "1 x 24 jam kerja",
+        "faq": "Cantumkan nama gedung, nomor ruang kelas atau laboratorium, serta waktu kejadian secara spesifik."
+        },
+    {
+        "kode": "KEU",
+        "kategori": "Keuangan & Administrasi Biaya",
+        "pic": "Biro Keuangan Mahasiswa",
+        "estimasiRespon": "1 x 24 jam kerja",
+        "faq": "Lampirkan nomor referensi transaksi atau bukti transfer apabila menanyakan status verifikasi pembayaran."
+    }
+    ]
+}

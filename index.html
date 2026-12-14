@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helpdesk & Pengaduan Kampus | Hanz University</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Library jQuery melalui CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <!-- Header Portal Kampus -->
+    <header class="portal-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-badge">HU</div>
+                <div>
+                    <h1>Hanz University Helpdesk</h1>
+                    <p>Sistem Informasi Layanan Pengaduan & Bantuan Terpadu Mahasiswa</p>
+                </div>
+            </div>
+            <nav aria-label="Navigasi Utama">
+                <ul class="nav-list">
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#panduan">Panduan & FAQ</a></li>
+                    <li><a href="#formulir">Buat Pengaduan</a></li>
+                    <li><a href="#daftar-tiket">Daftar Laporan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section 1: Hero & Ringkasan Statistik -->
+        <section id="beranda" class="hero-section">
+            <article class="hero-card">
+                <div class="hero-text">
+                    <span class="tag-portal">Portal Layanan Mahasiswa</span>
+                    <h2>Pusat Bantuan & Aspirasi Civitas Akademika Hanz University</h2>
+                    <p>
+                        Sampaikan kendala akademik, layanan sistem informasi, fasilitas ruang kelas, maupun administrasi
+                        keuangan secara terstruktur dan terpantau dalam satu pintu.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#formulir" class="btn btn-primary">Ajukan Pengaduan Baru</a>
+                        <button type="button" id="btnTogglePanduan" class="btn btn-outline">
+                            Tutup / Buka Panduan Layanan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid" aria-label="Ringkasan Tiket Pengaduan">
+                    <div class="stat-box">
+                        <span class="stat-label">Total Laporan</span>
+                        <strong id="statTotal" class="stat-number">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Urgensi Mendesak</span>
+                        <strong id="statMendesak" class="stat-number text-danger">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Status Aktif</span>
+                        <strong id="statAktif" class="stat-number text-primary">0</strong>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 2: Kategori Masalah & Panduan Layanan (AJAX JSON) -->
+        <section id="panduan" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h2>Kategori Layanan & Panduan Helpdesk</h2>
+                    <p>Informasi unit penanggung jawab (PIC) dan estimasi waktu penanganan berdasarkan kategori masalah.
+                    </p>
+                </div>
+                <button type="button" id="btnMuatUlangAjax" class="btn btn-secondary btn-sm">
+                    Muat Ulang Data JSON
+                </button>
+            </div>
+
+            <!-- Status AJAX -->
+            <div id="ajaxStatus" class="alert-box alert-info" role="status">
+                Memuat data panduan layanan dari server...
+            </div>
+
+            <!-- Container Kartu Kategori dari JSON -->
+            <div id="panduanContainer" class="panduan-grid"></div>
+        </section>
+
+        <!-- Section 3: Formulir Pengaduan -->
+        <section id="formulir" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h2>Formulir Pengaduan Mahasiswa</h2>
+                    <p>Kolom bertanda <span class="required">*</span> wajib diisi dengan data yang valid.</p>
+                </div>
+            </div>
+
+            <!-- Kotak Notifikasi Validasi / Keberhasilan Form -->
+            <div id="formNotifikasi" class="alert-box hidden" role="alert"></div>
+
+            <form id="formPengaduan" class="portal-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="namaPelapor">Nama Lengkap Mahasiswa <span class="required">*</span></label>
+                        <input type="text" id="namaPelapor" name="namaPelapor" placeholder="Contoh: Muhamad Hapidhnur"
+                            required />
+                        <small class="error-msg" id="errNama"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nimPelapor">NIM <span class="required">*</span></label>
+                        <input type="text" id="nimPelapor" name="nimPelapor" placeholder="Contoh: 241011700123"
+                            maxlength="12" required />
+                        <small class="error-msg" id="errNim"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailPelapor">Email Mahasiswa <span class="required">*</span></label>
+                        <input type="email" id="emailPelapor" name="emailPelapor" placeholder="nama@student.hanz.ac.id"
+                            required />
+                        <small class="error-msg" id="errEmail"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teleponPelapor">Nomor WhatsApp / HP <span class="required">*</span></label>
+                        <input type="tel" id="teleponPelapor" name="teleponPelapor" placeholder="Contoh: 081234567890"
+                            maxlength="14" required />
+                        <small class="error-msg" id="errTelepon"></small>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="filterKategori">Filter Kategori</label>
+                        <select id="filterKategori">
+                            <option value="SEMUA">Semua Kategori</option>
+                            <option value="Akademik & KRS">Akademik & KRS</option>
+                            <option value="Sistem Informasi & E-Learning">Sistem Informasi & E-Learning</option>
+                            <option value="Fasilitas Kampus & Ruang">Fasilitas Kampus & Ruang</option>
+                            <option value="Keuangan & Administrasi Biaya">Keuangan & Administrasi Biaya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tingkatUrgensi">Tingkat Urgensi <span class="required">*</span></label>
+                        <select id="tingkatUrgensi" name="tingkatUrgensi" required>
+                            <option value="Normal">Normal</option>
+                            <option value="Mendesak">Mendesak</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="judulKeluhan">Subjek / Judul Pengaduan <span class="required">*</span></label>
+                    <input type="text" id="judulKeluhan" name="judulKeluhan"
+                        placeholder="Ringkasan singkat kendala yang dialami" required />
+                    <small class="error-msg" id="errJudul"></small>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="deskripsiKeluhan">Deskripsi Lengkap Keluhan <span class="required">*</span></label>
+                        <span id="charCounter" class="char-counter">0 / 300 karakter (minimal 15)</span>
+                    </div>
+                    <textarea id="deskripsiKeluhan" name="deskripsiKeluhan" rows="4" maxlength="300"
+                        placeholder="Jelaskan kronologi kendala, lokasi/ruang, atau detail lain secara jelas..."
+                        required></textarea>
+                    <small class="error-msg" id="errDeskripsi"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Kirim Pengaduan</button>
+                    <button type="reset" id="btnResetForm" class="btn btn-outline">Reset Formulir</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 4: Daftar Pengelolaan Data Laporan Masuk -->
+        <section id="daftar-tiket" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h2>Daftar Laporan Pengaduan Masuk</h2>
+                    <p>Kelola, cari, saring kategori, atau hapus tiket pengaduan yang tercatat pada sistem.</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Pencarian & Filter -->
+            <div class="filter-bar">
+                <div class="filter-item">
+                    <label for="inputCariTiket">Cari Tiket (Nama / NIM / Subjek)</label>
+                    <input type="text" id="inputCariTiket" placeholder="Ketik kata kunci pencarian..." />
+                </div>
+                <div class="filter-item">
+                    <label for="filterKategori">Filter Kategori</label>
+                    <select id="filterKategori">
+                        <option value="SEMUA">Semua Kategori</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tabel Daftar Laporan -->
+            <div class="table-responsive">
+                <table class="portal-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Tiket</th>
+                            <th>Pelapor</th>
+                            <th>Kategori</th>
+                            <th>Subjek & Detail</th>
+                            <th>Urgensi</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelTiketBody">
+                        <!-- Baris data dirender dinamis lewat JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <p id="pesanKosong" class="empty-state hidden">Tidak ada laporan pengaduan yang sesuai dengan kriteria
+                pencarian.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Hanz University &mdash; Unit Layanan Informasi & Helpdesk Kampus.</p>
+            <p>Jl. Pendidikan Raya No. 14, Kampus Terpadu Hanz University | helpdesk@hanz.ac.id</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
