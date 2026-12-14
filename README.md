@@ -6,7 +6,7 @@ Proyek Ujian Akhir Semester (UAS) Mata Kuliah **Pemrograman Web 1** (Paket G). A
 
 ## Identitas Mahasiswa
 - **Nama Lengkap:** Muhamad Hapidhnur
-- **NIM:** `[241091700229]`
+- **NIM:** 241091700229
 - **Program Studi:** Sistem Informasi S-1 (Semester 5)
 - **Universitas:** Universitas Pamulang Kampus Serang
 - **Nomor Absensi:** 14
